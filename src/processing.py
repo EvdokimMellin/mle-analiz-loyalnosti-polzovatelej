@@ -177,6 +177,32 @@ class DataProcessor:
         
         return results
     
+    def analyze_dow(self): 
+        if self.profile_filtered is None:
+            self.create_profile()
+            
+        df_profile = self.profile_filtered.copy()
+
+        df_profile['day_of_week'] = df_profile['first_order_dt'].dt.day_name()
+
+        days_ru = {
+            'Monday': 'Понедельник', 'Tuesday': 'Вторник', 'Wednesday': 'Среда',
+            'Thursday': 'Четверг', 'Friday': 'Пятница', 'Saturday': 'Суббота', 'Sunday': 'Воскресенье'
+        }
+        
+        df_profile['day_of_week'] = df_profile['day_of_week'].map(days_ru)
+        
+        day_stats = df_profile.groupby('day_of_week').agg(
+            total_users=('total_orders', 'count'), 
+            return_rate=('is_two', 'mean')
+        ).reset_index()
+        
+        day_order = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье']
+        day_stats['day_of_week'] = pd.Categorical(day_stats['day_of_week'], categories=day_order, ordered=True)
+        day_stats = day_stats.sort_values('day_of_week')
+        
+        return day_stats
+    
     def analyze_correlation(self):
         if self.profile_filtered is None:
             self.create_profile()
