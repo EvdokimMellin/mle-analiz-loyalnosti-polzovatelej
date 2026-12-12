@@ -190,7 +190,7 @@ class DataProcessor:
         )
         
         phik_corr = df_corr[cols_for_corr + ['orders_segment']].phik_matrix(
-            interval_cols=['total_orders', 'avg_revenue', 'avg_days_between']
+            interval_cols=['avg_revenue', 'avg_days_between']
         )
         
         target_corr = phik_corr.loc[['orders_segment']].drop(columns=['orders_segment']).T

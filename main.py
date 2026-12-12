@@ -21,7 +21,7 @@ def main ():
     
     print('\nАнализ Retention...')
     retention = processor.analyze_retention()
-    print(f'Общий Retention: {retention['overall']:.2%}')
+    print(f'Общий Retention: {retention["overall"]:.2%}')
     print('\nПо устройствам:')
     print(retention['by_device'].to_string(index=False))
     print('\nТоп-3 мероприятия по возврату:')
@@ -29,14 +29,15 @@ def main ():
     
     print('\nПроверка гипотез...')
     hypotheses = processor.check_hypotheses()
-    print(f'Гипотеза 1 (спорт > концерты): {hypotheses['hypothesis_1']['is_confirmed']}')
-    print(f'   (Спорт: {hypotheses['hypothesis_1']['sport_ret']:.2%}, Концерты: {hypotheses['hypothesis_1']['concert_ret']:.2%})')
-    print(f'Гипотеза 2 (размер региона влияет): {hypotheses['hypothesis_2']['is_confirmed']}')
-    print(f'   (Корреляция: {hypotheses['hypothesis_2']['correlation']:.2f})')
+    print(f'Гипотеза 1 (спорт > концерты): {hypotheses["hypothesis_1"]["is_confirmed"]}')
+    print(f'   (Спорт: {hypotheses["hypothesis_1"]["sport_ret"]:.2%}, Концерты: {hypotheses["hypothesis_1"]["concert_ret"]:.2%})')
+    print(f'Гипотеза 2 (размер региона влияет): {hypotheses["hypothesis_2"]["is_confirmed"]}')
+    print(f'   (Корреляция: {hypotheses["hypothesis_2"]["correlation"]:.2f})')
     
     print('\nКорреляционный анализ (phi_k)')
     corr = processor.analyze_correlation()
     print('Связь признаков с количеством заказов:')
     print(corr.to_string())
     
-main()
+if __name__ == "__main__":
+    main()
